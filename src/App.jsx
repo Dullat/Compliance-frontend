@@ -14,6 +14,11 @@ import ComplianceEngine from "./pages/ComplianceEngine.jsx";
 import RuleAndPolicies from "./pages/RuleAndPolicies.jsx";
 import Product from "./pages/Product.jsx";
 import Signup from "./pages/auth/Signup.jsx";
+import Signin from "./pages/auth/Signin.jsx";
+import LogoutPage from "./pages/auth/LogoutPage.jsx";
+
+import { AuthProvider } from "./context/AuthContext.jsx";
+import { ThemeContextProvider } from "./context/ThemeContext.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -25,12 +30,20 @@ const router = createBrowserRouter(
       <Route path="/compliance-engine" element={<ComplianceEngine />} />
       <Route path="/reports" element={<Reports />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/signin" element={<Signin />} />
+      <Route path="/logout" element={<LogoutPage />} />
     </Route>,
   ),
 );
 
 function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <AuthProvider>
+      <ThemeContextProvider>
+        <RouterProvider router={router} />
+      </ThemeContextProvider>
+    </AuthProvider>
+  );
 }
 
 export default App;
