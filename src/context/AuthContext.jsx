@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
 
   const checkAuth = async () => {
     try {
-      const res = await api.get("/auth/get-users");
+      const res = await api.get("/auth/get-user");
       setUser(res.data);
     } catch (err) {
       setUser(null);

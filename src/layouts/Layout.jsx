@@ -41,6 +41,20 @@ function Layout() {
       }}
     >
       <DashboardLayout slots={{ toolbarActions: CustomThemeToggle }}>
+        {!user && (
+          <div
+            style={{
+              background: "rgba(0, 0, 255, .2)",
+              backgroundOpacity: "40%",
+              width: "100%",
+              textAlign: "center",
+              textSize: ".6rem",
+              padding: ".2rem",
+            }}
+          >
+            You are not Signed-in
+          </div>
+        )}
         <Outlet />
       </DashboardLayout>
     </AppProvider>

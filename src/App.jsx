@@ -16,6 +16,7 @@ import Product from "./pages/Product.jsx";
 import Signup from "./pages/auth/Signup.jsx";
 import Signin from "./pages/auth/Signin.jsx";
 import LogoutPage from "./pages/auth/LogoutPage.jsx";
+import SignupPage from "./pages/auth/Signup.jsx";
 
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ThemeContextProvider } from "./context/ThemeContext.jsx";
@@ -32,6 +33,7 @@ const router = createBrowserRouter(
       <Route path="/signup" element={<Signup />} />
       <Route path="/signin" element={<Signin />} />
       <Route path="/logout" element={<LogoutPage />} />
+      <Route path="/signup" element={<Signup />} />
     </Route>,
   ),
 );
