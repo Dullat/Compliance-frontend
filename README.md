@@ -1,16 +1,27 @@
-# React + Vite
+# Compliance Analysis - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React web application for managing companies, products, regulatory frameworks, and generating AI-powered compliance reports. Built with React, Material-UI, and `@toolpad/core`.
 
-Currently, two official plugins are available:
+**Status: MVP is ready**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- **Framework:** React 19 + Vite 
+- **UI & Layout:** Material-UI, `@toolpad/core` , Emotion, and Styled-components
+- **Routing:** React Router
+- **HTTP Client:** Axios (configured with cookies for JWT session management)
+- **Markdown Rendering:** React Markdown + Remark GFM (for showing AI report summaries)
+- **Toast Notifications:** React Toastify
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Folder Structure
+- `src/api/`: Axios instance configuration and global response interceptor.
+- `src/components/`: Reusable forms like `AddOrganizationForm` and `AddProductForm`.
+- `src/context/`: AuthContext (tracks JWT logins) and ThemeContext.
+- `src/layouts/`: Base UI layouts and navigation configuration.
+- `src/pages/`:
+  - `auth/`: Signin, Signup, and Logout pages.
+  - `ComplianceEngine.jsx`: Selects a product and framework to run the RAG compliance scanner.
+  - `DashBoard.jsx`: Overview stats.
+  - `Organizations.jsx`: List and manage company profiles.
+  - `Product.jsx`: List and manage products.
+  - `Reports.jsx`: List past generated compliance reports.
+  - `RuleAndPolicies.jsx`: Displays loaded compliance frameworks.
